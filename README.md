@@ -67,3 +67,17 @@ In case you would like to change function behavior it will not automatically pic
 So for that you would need to rebuild the image and start container again with new image
 
 `docker compose up -d --build` or `docker-compose up -d --build`
+
+## Data Persistence
+
+By default, the Firebase Emulator stores data in a temporary directory (usually `/tmp`) inside the container, which is lost when the container stops. To persist data across container restarts, map a host directory to the container and set the `FIRESTORE_EMULATOR_DATA` environment variable to the mounted path.
+
+Example `docker-compose.yml` configuration:
+```yaml
+services:
+  firebase-emulator:
+    environment:
+      - FIRESTORE_EMULATOR_DATA=/data
+    volumes:
+      - ./emulator-data:/data
+```
